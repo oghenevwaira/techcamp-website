@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TECH CAMP | Empowering the Future</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #123;
+            background: #ffffff;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        nav {
+            width: 100%;
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 80, 180, 0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0756b8;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #0a2d5c;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #163b68;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            color: #0877e8;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 7% 80px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef7ff,
+                    #ffffff
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-label {
+            color: #0877e8;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 80px);
+            line-height: 1;
+            color: #0756b8;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: #0a2d5c;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #52677f;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #0877e8;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #0756b8;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            border: 2px solid #0877e8;
+            color: #0877e8;
+            background: white;
+        }
+
+        .secondary:hover {
+            background: #0877e8;
+            color: white;
+        }
+
+        /* Hero illustration */
+
+        .hero-image {
+            width: 420px;
+            height: 420px;
+            background: #0756b8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(7, 86, 184, 0.25);
+        }
+
+        .computer {
+            width: 230px;
+            height: 160px;
+            background: white;
+            border-radius: 12px;
+            border: 8px solid #dceeff;
+            position: relative;
+        }
+
+        .computer::before {
+            content: "</>";
+            position: absolute;
+            top: 35px;
+            left: 65px;
+            font-size: 45px;
+            font-weight: bold;
+            color: #0877e8;
+        }
+
+        .computer::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 10px;
+            background: white;
+            bottom: -30px;
+            left: 45px;
+            border-radius: 10px;
+        }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================== */
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #0756b8;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #61758d;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            color: #0a2d5c;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #5d7188;
+            margin-bottom: 15px;
+        }
+
+        .about-box {
+            background: #0756b8;
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        .about-box h3 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .about-box p {
+            color: #e7f2ff;
+        }
+
+        /* =========================
+           IMPORTANCE
+        ========================== */
+
+        .importance {
+            background: #f1f8ff;
+        }
+
+        .cards {
+            max-width: 1150px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #dcecff;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow:
+                0 15px 35px rgba(7, 86, 184, 0.12);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #e5f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0756b8;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #0a2d5c;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #66798f;
+        }
+
+        /* =========================
+           WHAT STUDENTS LEARN
+        ========================== */
+
+        .learning {
+            background: white;
+        }
+
+        .learning-grid {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .skill {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 12px;
+            background: #f6faff;
+        }
+
+        .skill-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .skill h3 {
+            color: #0756b8;
+            margin-bottom: 7px;
+        }
+
+        .skill p {
+            color: #66798f;
+        }
+
+        /* =========================
+           CALL TO ACTION
+        ========================== */
+
+        .cta {
+            background:
+                linear-gradient(
+                    135deg,
+                    #0756b8,
+                    #0877e8
+                );
+
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: #e8f4ff;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #0756b8;
+        }
+
+        .cta .btn:hover {
+            background: #e9f4ff;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #06244a;
+            color: white;
+            text-align: center;
+            padding: 25px 7%;
+        }
+
+        footer p {
+            color: #bcd3ec;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 130px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+
+            .computer {
+                transform: scale(0.8);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .learning-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .computer {
+                transform: scale(0.65);
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            TECH <span>CAMP</span>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#importance">Importance</a>
+            </li>
+
+            <li>
+                <a href="#learning">Skills</a>
+            </li>
+
+            <li>
+                <a href="#contact">Join Us</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                BUILD • CREATE • INNOVATE
+            </div>
+
+            <h1>
+                TECH <span>CAMP</span>
+            </h1>
+
+            <p>
+                Empowering young people with the digital
+                skills, creativity and confidence they need
+                to succeed in today's technology-driven world.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    href="#contact"
+                    class="btn primary"
+                >
+                    Join Tech Camp
+                </a>
+
+                <a
+                    href="#importance"
+                    class="btn secondary"
+                >
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="computer"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="section-title">
+
+            <h2>
+                What Is TECH CAMP?
+            </h2>
+
+            <p>
+                A place where curiosity meets technology
+                and ideas become real-world solutions.
+            </p>
+
+        </div>
+
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                <h3>
+                    Preparing the Next Generation
+                </h3>
+
+                <p>
+                    TECH CAMP is an educational and
+                    practical learning experience designed
+                    to introduce participants to technology,
+                    programming, digital creativity and
+                    innovation.
+                </p>
+
+                <p>
+                    Instead of simply learning theory,
+                    participants get opportunities to
+                    experiment, create projects and solve
+                    real-world problems using technology.
+                </p>
+
+            </div>
+
+
+            <div class="about-box">
+
+                <h3>
+                    Why Start Early?
+                </h3>
+
+                <p>
+                    Technology is transforming education,
+                    business, healthcare, communication and
+                    almost every other part of our lives.
+                    Giving young people technology skills
+                    early helps them become creators rather
+                    than only consumers of technology.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANCE -->
+
+    <section
+        class="importance"
+        id="importance"
+    >
+
+        <div class="section-title">
+
+            <h2>
+                Why Is TECH CAMP Important?
+            </h2>
+
+            <p>
+                Technology education gives young people
+                skills that can shape their future.
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Encourages Creativity
+                </h3>
+
+                <p>
+                    Participants learn to turn their
+                    ideas into websites, applications,
+                    digital projects and innovative
+                    solutions.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Builds Digital Skills
+                </h3>
+
+                <p>
+                    Students develop practical skills
+                    in areas such as coding, web design,
+                    digital tools and technology.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Creates Opportunities
+                </h3>
+
+                <p>
+                    Technology skills can open doors to
+                    freelancing, entrepreneurship,
+                    employment and future careers.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Improves Problem Solving
+                </h3>
+
+                <p>
+                    Coding and technology projects teach
+                    participants how to analyze problems
+                    and develop effective solutions.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    Encourages Teamwork
+                </h3>
+
+                <p>
+                    Camp participants work together,
+                    share ideas and learn how to build
+                    projects as a team.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🌍
+                </div>
+
+                <h3>
+                    Prepares Global Citizens
+                </h3>
+
+                <p>
+                    Digital literacy helps young people
+                    participate confidently in the
+                    modern global economy.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section
+        class="learning"
+        id="learning"
+    >
+
+        <div class="section-title">
+
+            <h2>
+                What Can Students Learn?
+            </h2>
+
+            <p>
+                Practical skills that can be used
+                beyond the classroom.
+            </p>
+
+        </div>
+
+
+        <div class="learning-grid">
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Web Design
+                </h3>
+
+                <p>
+                    Learn how websites are designed
+                    and built.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    👨🏽‍💻
+                </div>
+
+                <h3>
+                    Coding
+                </h3>
+
+                <p>
+                    Understand programming and
+                    logical thinking.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🎨
+                </div>
+
+                <h3>
+                    Digital Design
+                </h3>
+
+                <p>
+                    Create beautiful digital
+                    content and graphics.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI & Innovation
+                </h3>
+
+                <p>
+                    Explore modern technology
+                    and artificial intelligence.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section
+        class="cta"
+        id="contact"
+    >
+
+        <h2>
+            Ready to Build the Future?
+        </h2>
+
+        <p>
+            Give yourself or your child the opportunity
+            to explore technology, discover new talents
+            and develop skills for the future.
+        </p>
+
+        <a
+            href="mailto:info@techcamp.com"
+            class="btn"
+        >
+            Join TECH CAMP
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 TECH CAMP. Empowering the next
+            generation through technology.
+        </p>
+
+    </footer>
+
+</body>
+</html>
